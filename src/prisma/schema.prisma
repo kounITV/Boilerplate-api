@@ -1,0 +1,69 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+  enginePath    = "./prisma/engines/query-engine-linux-musl-arm64-openssl-3.0.x"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator dbml {
+  provider            = "prisma-dbml-generator"
+  output              = "../dbml"
+  outputName          = "boilerplate.dbml"
+  projectName         = "Boilerplate"
+  projectDatabaseType = "PostgreSQL"
+  projectNote         = "Boilerplate DB Schema"
+}
+
+model user {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  phone     String    @unique
+  password  String
+  firstName String
+  lastName  String
+  username  String    @unique
+  role      Role      @default(ADMIN)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? @db.Timestamp
+  userLog   userLog[]
+
+  @@index([email])
+}
+
+model userLog {
+  id         Int        @id @default(autoincrement())
+  userId     Int
+  action     ActionType
+  changedBy  Int
+  changeDate DateTime   @default(now())
+  oldEmail   String?
+  newEmail   String?
+  oldPhone   String?
+  newPhone   String?
+  oldRole    Role?
+  newRole    Role?
+  user       user       @relation(fields: [userId], references: [id])
+}
+
+enum Role {
+  ADMIN
+  FINANCE
+  POLICE_OFFICER
+  POLICE_COMMANDER
+  POLICE_PRODUCTION
+
+  @@map("Role")
+}
+
+enum ActionType {
+  CREATE
+  UPDATE
+  DELETE
+  PATCH
+}
