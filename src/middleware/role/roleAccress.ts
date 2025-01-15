@@ -8,12 +8,12 @@ function isRoleAuthorized(userRoles: Roles[], requiredRoles: Roles[]): boolean {
 import { RequestHandler } from "express";
 import { StatusCodes } from "http-status-codes";
 
-export function roleAccess(roles: Roles[]): RequestHandler {
+export function roleAccess(role: Roles[]): RequestHandler {
   return async (req, res, next): Promise<void> => {
     try {
       const payload = tokenPayloadService(req);
-      const userRoles = payload.roles as Roles[];
-      if (!isRoleAuthorized(userRoles, roles)) {
+      const userRoles = payload.role as Roles[];
+      if (!isRoleAuthorized(userRoles, role)) {
         res.status(StatusCodes.FORBIDDEN).json({
           status: "error",
           message:

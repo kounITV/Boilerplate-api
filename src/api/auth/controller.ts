@@ -15,7 +15,7 @@ export const loginController = async(req: Request, res: Response) => {
       return sendErrorResponse(
         res,
         StatusCodes.NOT_FOUND,
-        "ເບີໂທ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ",
+        "ບັນຊີຜູ້ໃຊ້ລະບົບ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ",
       );
     }
     const isPasswordValid = validatePassword(password, user.password);
@@ -23,7 +23,7 @@ export const loginController = async(req: Request, res: Response) => {
       return sendErrorResponse(
         res,
         StatusCodes.NOT_FOUND,
-        "ເບີໂທ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ",
+        "ບັນຊີຜູ້ໃຊ້ລະບົບ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ",
       );
     }
     const payload = buildPayload(user);

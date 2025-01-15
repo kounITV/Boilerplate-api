@@ -205,7 +205,7 @@ export const UserSwaggerDocs = {
           },
         ],
         requestBody: {
-          description: "User roles (ADMIN, STAFF)",
+          description: "User role (ADMIN, STAFF)",
           content: {
             "application/json": {
               schema: {

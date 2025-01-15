@@ -56,17 +56,17 @@ export const AuthSwaggerDocs = {
             "application/json": {
               schema: {
                 type: "object",
-                required: ["phone", "password"],
+                required: ["username", "password"],
                 properties: {
                   username: {
                     type: "string",
-                    description: "Phone",
-                    example: "mengmoua",
+                    description: "username",
+                    example: "thavisouk",
                   },
                   password: {
                     type: "string",
                     description: "Password",
-                    example: "MengMoua@1234",
+                    example: "Lit@2024",
                   },
                 },
               },

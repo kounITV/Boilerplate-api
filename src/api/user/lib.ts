@@ -49,7 +49,7 @@ export const validatePassword = (plainPassword: string, hashedPassword: string):
 export const buildPayload = (user: any) => ({
   id: user.id,
   phone: user.phone,
-  roles: [user.role],
+  role: [user.role],
   firstName: user.firstName,
   email: user.email,
 });
