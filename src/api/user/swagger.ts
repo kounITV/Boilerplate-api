@@ -1,5 +1,3 @@
-/* eslint-disable max-lines */
-
 export const UserSwaggerDocs = {
   paths: {
     "/user": {
@@ -14,44 +12,13 @@ export const UserSwaggerDocs = {
               schema: {
                 type: "object",
                 properties: {
-                  firstName: {
-                    type: "string",
-                    description: "First name",
-                    example: "Meng",
-                  },
-                  username: {
-                    type: "string",
-                    description: "First name",
-                    example: "Meng",
-                  },
-                  lastName: {
-                    type: "string",
-                    description: "Last name",
-                    example: "Moua",
-                  },
-                  phone: {
-                    type: "string",
-                    description: "Phone",
-                    example: "09207693",
-                    pattern: "^[0-9]{8}$",
-                  },
-                  email: {
-                    type: "string",
-                    description: "Email",
-                    format: "email",
-                    example: "user@example.com",
-                  },
-                  password: {
-                    type: "string",
-                    description: "Password",
-                    example: "MengMoua@1234",
-                  },
-                  role: {
-                    type: "string",
-                    description: "User role",
-                    example: "ADMIN",
-                  },
-
+                  firstName: { type: "string", description: "First name", example: "Thavisouk", },
+                  lastName: { type: "string", description: "Last name", example: "Minalavong", },
+                  username: { type: "string", description: "First name", example: "thavisouk", },
+                  phone: { type: "string", description: "Phone", example: "59684710", pattern: "^[0-9]{8}$", },
+                  email: { type: "string", description: "Email", format: "email", example: "thavisoukmnlv@gmail.com", },
+                  password: { type: "string", description: "Password", example: "Lit@2024", },
+                  role: { type: "string", description: "User role", example: "ADMIN", },
                 },
               },
             },
@@ -60,11 +27,6 @@ export const UserSwaggerDocs = {
         responses: {
           201: {
             description: "Created successfully",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/CreateNewOffice" },
-              },
-            },
           },
           400: {
             description: "Bad request",
@@ -188,11 +150,7 @@ export const UserSwaggerDocs = {
         responses: {
           200: {
             description: "Query successfully",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/AggregationResponse" },
-              },
-            },
+            
           },
           404: {
             description: "Not found",
@@ -222,11 +180,6 @@ export const UserSwaggerDocs = {
         responses: {
           200: {
             description: "Query successfully",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/CreateNewOffice" },
-              },
-            },
           },
           404: {
             description: "Not found",
@@ -252,7 +205,7 @@ export const UserSwaggerDocs = {
           },
         ],
         requestBody: {
-          description: "User roles (ADMIN, FINANCE, POLICE_OFFICER, POLICE_COMMANDER, POLICE_PRODUCTION)",
+          description: "User roles (ADMIN, STAFF)",
           content: {
             "application/json": {
               schema: {
@@ -308,11 +261,7 @@ export const UserSwaggerDocs = {
         responses: {
           201: {
             description: "Updated successfully",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/CreateNewOffice" },
-              },
-            },
+            
           },
           404: {
             description: "Not found",

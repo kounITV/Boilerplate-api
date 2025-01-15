@@ -14,7 +14,7 @@ export const configureSwagger = (app: express.Application) => {
       customCss: ".swagger-ui .topbar { display: none }",
       swaggerOptions: {
         filter: true,
-        docExpansion: "none",
+        docExpansion: "list",
         defaultModelsExpandDepth: -1,
         displayRequestDuration: true,
         deepLinking: true,
