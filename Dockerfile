@@ -1,5 +1,5 @@
 # ---- Build Stage ----
-FROM --platform=linux/arm64 node:19-alpine AS builder
+FROM node:20-alpine AS builder
 
 # Set working directory
 WORKDIR /app
@@ -19,7 +19,7 @@ RUN npx prisma generate
 RUN npm run build
 
 # ---- Production Stage ----
-FROM --platform=linux/arm64 node:19-alpine
+FROM node:20-alpine
 
 # Set working directory
 WORKDIR /app
